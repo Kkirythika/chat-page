@@ -1,70 +1,78 @@
-# Getting Started with Create React App
+Chat With Page:
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+GitHub Link:
+  (https://github.com/Kkirythika/chat-page.git)
 
-## Available Scripts
 
-In the project directory, you can run:
+Project Overview:
 
-### `npm start`
+This project adds a “Chat with Page” AI feature to a static webpage using ReactJS.  
+Users can ask questions related to the page content.  
+The AI assistant reads only the visible content of the page and responds based on that content.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. AI API Used and Why:
 
-### `npm test`
+This project uses the OpenRouter API.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Reason for choosing OpenRouter:
+- Free-tier available for testing
+- OpenAI-compatible request format
+- Easy integration using fetch in ReactJS
+- Supports multiple AI models
+- Suitable for context-based answering
 
-### `npm run build`
+The AI is restricted to answer strictly from the provided webpage content.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. How the AI Works:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- The page content is dynamically extracted using:
+  document.getElementById("mainContent").innerText;
 
-### `npm run eject`
+- The extracted content is combined with the user’s question.
+- A structured prompt is sent to the OpenRouter API.
+- The AI generates a response strictly based on that page content.
+- If the answer is not found in the page, it responds:
+  "Answer not found in the provided page."
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. How to Generate an API Key for Testing:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+To test this project:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Visit https://openrouter.ai
+2. Create an account or log in
+3. Go to Dashboard
+4. Click “Create API Key”
+5. Copy the generated key
+6. Create a file named .env in the project root folder
+7. Add the following line:
 
-## Learn More
+   REACT_APP_OPENROUTER_KEY=your_generated_api_key_here
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+8. Save the file
+9. Restart the React development server
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+4. Important Security Note:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The personal API key is NOT hardcoded in the project.
 
-### Analyzing the Bundle Size
+A placeholder variable is used in the code:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+   const API_KEY = 'INSERT_KEY_HERE';
 
-### Making a Progressive Web App
+Or accessed securely using:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+   process.env.REACT_APP_OPENROUTER_KEY
 
-### Advanced Configuration
+The .env file is added to .gitignore so that it is not uploaded to the public GitHub repository.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
 
-### Deployment
+5. Acceptance Criteria Verification
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+✔ The Chat UI matches the visual style (colors and fonts) of the existing page.  
+✔ The sidebar opens and closes smoothly with CSS transition.  
+✔ When asked “What is the projected population for 2050?”, the AI answers “9.7 billion”, confirming it reads the page content.  
+✔ The code is clean, properly indented, and structured into separate components.

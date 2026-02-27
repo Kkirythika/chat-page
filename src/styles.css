@@ -1,0 +1,82 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+.app-container {
+  display: block;
+  min-height: 100vh;
+}
+
+#mainContent {
+  width: 100%;
+  padding: 40px 60px;
+}
+
+#mainContent h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+#mainContent h2 {
+  margin-top: 30px;
+  color: #007bff;
+}
+
+#mainContent p {
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.section {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.card {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  padding: 20px;
+  border-radius: 12px;
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.big {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #0d47a1;
+}
+
+#mainContent ul {
+  padding-left: 20px;
+}
+
+#mainContent li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  #mainContent {
+    padding: 20px;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+}
